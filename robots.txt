@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://histokuest.pages.dev/sitemap.xml
