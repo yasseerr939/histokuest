@@ -24,3 +24,4 @@ https://histokuest.pages.dev/guias/leer-mapas-historicos/
 https://histokuest.pages.dev/guias/
 https://histokuest.pages.dev/sobre/
 https://histokuest.pages.dev/contacto/
+https://histokuest.pages.dev/ejercicios/
