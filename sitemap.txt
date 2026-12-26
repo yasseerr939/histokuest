@@ -18,3 +18,9 @@ https://histokuest.pages.dev/hemeroteca/bandung/
 https://histokuest.pages.dev/hemeroteca/
 https://histokuest.pages.dev/cronologia/
 https://histokuest.pages.dev/enciclopedia/
+https://histokuest.pages.dev/guias/fuentes-historicas/
+https://histokuest.pages.dev/guias/cronologia-y-periodos/
+https://histokuest.pages.dev/guias/leer-mapas-historicos/
+https://histokuest.pages.dev/guias/
+https://histokuest.pages.dev/sobre/
+https://histokuest.pages.dev/contacto/
