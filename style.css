@@ -59,3 +59,67 @@ a{color:inherit;text-decoration:none}a:hover{color:var(--accentText)}button,inpu
 button[disabled]{cursor:not-allowed}
 @media(max-width:760px){.topbar{border-radius:13px}.masthead h1{font-size:clamp(3.2rem,12vw,5.6rem)}.mastrow{font-size:.6rem}.quiz-options{grid-template-columns:1fr;gap:9px;margin:17px 0}.quiz-options button{min-height:62px;padding:9px 10px;grid-template-columns:30px minmax(0,1fr) 18px;font-size:.93rem}.quiz-card{padding:15px 13px}.quiz-card h2{margin-bottom:18px}.quiz-next button{width:100%}.quiz-metrics{margin-bottom:12px}.quiz-metric{font-size:.74rem;padding:4px 9px}.home-tile .illustration{height:85px}.footer-inner nav{display:flex;flex-wrap:wrap;gap:10px}}
 @media print{.map-privacy,.quiz-metrics{display:none!important}}
+
+/* Archivo histórico: navegación editorial y lectura sin decoración superflua. */
+body[data-theme="paper"]{--bg:#f4f1e8;--paper:#fffdf7;--ink:#272d2a;--muted:#626861;--accent:#294a44;--accentText:#294a44;--hero:#25453f;--gold:#ab8150;--line:#d6d1c3;--soft:#ebe7db;--radius:4px;--shadow:none}
+@media screen{
+ .top-shell{padding:0 24px;background:var(--paper);border-bottom:1px solid var(--line);backdrop-filter:none}
+ .topbar{padding:12px 0;border:0;border-radius:0;background:transparent;box-shadow:none;max-width:1260px}
+ .brand{font-family:var(--serif);font-size:25px;letter-spacing:-.7px}.brand b{color:inherit}.brand small{font-family:var(--sans);font-size:10px;font-weight:600;letter-spacing:0}
+ .mainnav a{border-radius:0;border-bottom:2px solid transparent;padding:8px 11px}.mainnav a.active{background:transparent;border-color:var(--gold);color:var(--accentText)}
+ .chip{background:transparent;border:0;padding:5px 7px}.topbar #menu summary{border-radius:3px}
+ main{max-width:1260px;padding-top:26px}
+ .archive-intro{display:flex;align-items:end;justify-content:space-between;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:20px}
+ .archive-intro h1{font-size:clamp(2.6rem,6vw,4.7rem);font-weight:700;letter-spacing:-.055em;line-height:1}
+ .archive-intro p{color:var(--muted);max-width:55ch;margin-top:8px}
+ .archive-index{display:grid;grid-template-columns:auto auto;gap:2px 9px;min-width:120px;align-items:baseline;color:var(--muted);font-size:12px}.archive-index strong{font:700 1.65rem var(--serif);color:var(--ink)}
+ .atlas-feature{display:grid;grid-template-columns: minmax(0,1fr) minmax(0,1.35fr);gap:22px;align-items:center;padding:clamp(22px,3vw,34px);background:var(--hero);color:var(--on);border:1px solid var(--hero);border-radius:4px}
+ .atlas-feature-copy .kicker{color:#e0c495;letter-spacing:.07em}.atlas-feature-copy h2{font-size:clamp(2rem,4vw,3.8rem);line-height:1.04;letter-spacing:-.035em;margin:8px 0 12px}.atlas-feature-copy p{color:#e7e4d7;max-width:45ch}
+ .atlas-feature .primary{background:#e8c996;color:#26382d;border-color:#e8c996}.atlas-feature .textlink{color:var(--on);margin-left:8px}
+ .timeline-span{display:flex;align-items:center;gap:8px;font-size:12px;color:#e2cfad;margin:20px 0}.timeline-span i{height:1px;background:#d9bd8f;flex:1}
+ .atlas-feature-map{display:block;color:var(--on)}.atlas-feature-map .map-mini{border:1px solid #c7b898;border-radius:1px;background:#dadfce;box-shadow:none}.atlas-feature-map .map-land{fill:#c4c6a9;stroke:#787d66}.atlas-feature-map .map-sea{fill:#e2e8dd}.atlas-feature-map span{display:block;font-size:11px;margin-top:6px;color:#dcdbc9}
+ .study-band{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-bottom:1px solid var(--line);margin:18px 0 24px}.study-band section{padding:12px 18px 16px;border-right:1px solid var(--line)}.study-band section:first-child{padding-left:0}.study-band section:last-child{border:0}.study-band h2{font-size:1.5rem;margin:4px 0}.study-band p{margin:5px 0 10px;color:var(--muted);font-size:13px}.study-band .progress{height:5px;border:0}.study-band .textlink{display:block;margin-top:8px;font-size:13px}
+ .sectionhead{border-top:0;border-bottom:1px solid var(--line);padding:0 0 8px;margin-top:28px}.sectionhead h2{font-size:1.9rem}
+ .editorial-layout{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}.feature-story{display:grid;grid-template-columns: minmax(110px,.8fr) minmax(0,1.2fr);gap:18px;align-items:start}.feature-story .illustration{height:100%;min-height:180px;border:0;background:var(--soft);color:var(--accentText)}.feature-story h3{font-size:clamp(1.45rem,2.4vw,2.15rem);margin:6px 0}.feature-story p{font-size:14px;color:var(--muted);margin:0 0 8px}.feature-story .textlink{display:block;margin-top:5px}
+ .article-list{display:grid;border-left:1px solid var(--line);padding-left:22px}.article-list a{display:grid;grid-template-columns:1fr auto;gap:5px;border-bottom:1px solid var(--line);padding:8px 0 12px}.article-list a:last-child{border:0}.article-list small{grid-column:1/-1}.article-list h3{font-size:1.25rem}.article-list a:hover h3{text-decoration:underline}
+ .archive-directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}.archive-directory a{display:grid;grid-template-columns:24px minmax(0,1fr) 12px;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.archive-directory h3{font-size:1.2rem}.archive-directory p{color:var(--muted);font-size:12px}.archive-directory .icon{color:var(--accentText)}
+ .tile,.panel,.lead,.atlas-card,.daily-box{box-shadow:none}.tile,.panel{border-radius:4px}.tile{gap:7px}.tile .illustration{border:0;border-radius:0}.archive-practice .home-tile{padding:15px}.archive-practice .home-tile .illustration{height:76px}.archive-practice .home-tile p{font-size:13px}.archive-practice .btn,.archive-practice button{min-height:36px;font-size:13px}
+ #articleGrid{gap:24px 20px}#articleGrid>.tile{background:transparent;border:0;border-bottom:1px solid var(--line);padding:0 0 18px}#articleGrid .illustration{height:152px}#articleGrid .tile .btn{border:0;background:none;color:var(--accentText);padding:4px 0;min-height:25px}#articleGrid .tile h3{font-size:1.5rem}
+ .pagehead{border-bottom:1px solid var(--line);padding:0 0 16px}.pagehead h1{font-size:clamp(2.1rem,4vw,3.2rem)}.quiz-card{border-radius:4px;box-shadow:none}.quiz-options button{border-radius:4px}
+ .print-sheet .worksheet-heading{border-bottom:1px solid #aaa;padding-bottom:8px}.print-sheet .worksheet-heading strong{font-size:12px}.print-sheet .worksheet-heading h1{font-size:1.8rem;margin:3px 0}
+ @media(max-width:900px){.top-shell{padding:0 14px}.atlas-feature{gap:15px}.feature-story{grid-template-columns:1fr}.feature-story .illustration{height:120px;min-height:0}}
+ @media(max-width:640px){.archive-intro{align-items:flex-start;gap:10px;margin-bottom:12px;padding-bottom:12px}.archive-intro h1{font-size:2.65rem}.archive-intro p{font-size:13px}.archive-index{display:none}.atlas-feature{grid-template-columns:1fr;padding:18px;gap:16px}.atlas-feature-copy h2{font-size:2.1rem}.atlas-feature-map .map-mini{max-height:180px}.timeline-span{margin:12px 0}.study-band{grid-template-columns:1fr 1fr;gap:0;margin:8px 0 15px}.study-band section{padding:10px}.study-band section:last-child{grid-column:1/-1;border-top:1px solid var(--line);padding-left:0}.study-band h2{font-size:1.25rem}.study-band p{font-size:12px}.editorial-layout{grid-template-columns:1fr;gap:15px}.feature-story{grid-template-columns:110px 1fr;gap:12px}.feature-story .illustration{height:120px}.feature-story h3{font-size:1.4rem}.feature-story p{font-size:12px}.article-list{border-left:0;padding-left:0;border-top:1px solid var(--line)}.archive-directory{grid-template-columns:1fr}.archive-practice{grid-template-columns:1fr}.archive-practice .home-tile{display:grid;grid-template-columns:70px 1fr;gap:5px 10px}.archive-practice .illustration{grid-row:1/5}.archive-practice .home-tile button{grid-column:2;justify-self:start}.sectionhead h2{font-size:1.5rem}#articleGrid{grid-template-columns:1fr}#articleGrid .illustration{height:130px}}
+}
+
+/* Kuest: impresión económica A4 */
+@media print{
+ @page{size:A4;margin:12mm 13mm}
+ html,body{background:#fff!important;color:#111!important;background-image:none!important;min-height:0!important}
+ body:before,body:after{display:none!important}
+ .print-sheet{background:#fff!important;color:#111!important;border:0!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important;max-width:none!important;width:100%!important;padding:0!important;margin:0!important;font:10.5pt/1.35 Arial,sans-serif!important}
+ .print-sheet *{color:#111!important;background-color:transparent!important;background-image:none!important;box-shadow:none!important;text-shadow:none!important}
+ .print-sheet h1{font-size:17pt!important;line-height:1.15!important;margin:0 0 5pt!important}
+ .print-sheet h2{font-size:13pt!important;line-height:1.2!important;margin:8pt 0 4pt!important;break-after:avoid}
+ .print-sheet h3,.print-sheet h4{font-size:10.5pt!important;line-height:1.2!important;margin:6pt 0 3pt!important;break-after:avoid}
+ .print-sheet p{margin:3pt 0 5pt!important;orphans:2;widows:2}
+ .print-sheet table{width:100%!important;border-collapse:collapse!important;margin:4pt 0 7pt!important;break-inside:auto;font-size:10pt!important}
+ .print-sheet thead{display:table-header-group}
+ .print-sheet tr{break-inside:avoid}
+ .print-sheet th,.print-sheet td{border:0!important;border-bottom:.5pt solid #aaa!important;padding:2.5pt 4pt!important;vertical-align:top;overflow-wrap:normal!important}
+ .print-sheet th{border-bottom:.75pt solid #555!important;text-align:left}
+ .print-sheet li{break-inside:avoid;margin:4pt 0!important}
+ .print-sheet hr{border:0;border-bottom:.5pt solid #aaa;margin:5pt 0}
+}
+
+@media print{
+ main:has(.print-sheet)>*:not(.print-sheet){display:none!important}
+ .print-sheet .worksheet-heading{border-bottom:.5pt solid #777;padding-bottom:4pt;margin-bottom:7pt}
+ .print-sheet .worksheet-heading strong{font-size:9pt}
+ .print-sheet ol{padding-left:16pt;margin:5pt 0}
+ .print-sheet .history-questions li{margin:5pt 0!important}
+ .print-sheet .rule{height:17pt;border-bottom:.5pt solid #888}
+ .print-sheet .solutions{break-before:page}
+ .article{font:11pt/1.45 Georgia,serif;color:#111;background:#fff!important}
+ .article .article-body p{margin:0 0 7pt;line-height:1.45}
+ .article .sectionhead{display:none!important}
+}
