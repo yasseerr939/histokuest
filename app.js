@@ -80,6 +80,36 @@ investigationRows.forEach(([mode,src,context,prompt,answer,wrong,explanation],i)
 const oldDinar=qbank.find(q=>q.id==='q12'),oldDirham=qbank.find(q=>q.id==='q13');
 if(oldDinar)oldDinar.opts=['Oro','Plata','Cobre','Bronce'];
 if(oldDirham)oldDirham.opts=['Plata','Oro','Cobre','Bronce'];
+// Pedagogical audit: replace questions where the name itself supplied the answer.
+const KU_HIST_FIX={
+ loc7:['¿Qué centro político gobernaba el imperio que alcanzó su máxima extensión bajo Trajano?','Roma',['Cartago','Atenas','Alejandría']],
+ loc41:['¿En qué continente se produjo la invasión de Polonia de 1939?','Europa',['Asia','África','América']],
+ loc52:['¿Qué miembro de la UE culminó su retirada en enero de 2020?','Reino Unido',['Irlanda','Dinamarca','Suecia']],
+ loc69:['¿Sobre qué territorio aprobó la Sociedad de Naciones un mandato administrado por Gran Bretaña en 1922?','Palestina',['Siria','Líbano','Transjordania']],
+ loc71:['¿Con qué territorio se asocia el desplazamiento recordado como la Nakba?','Palestina',['Argelia','Irak','Sudán']],
+ cv0b:['¿Desde qué ciudad gobernó Hammurabi?','Babilonia',['Ur','Nínive','Susa']],
+ cv7b:['¿Qué ciudad fue sede del califato proclamado en al-Ándalus en 929?','Córdoba',['Toledo','Sevilla','Granada']],
+ ar8:['¿Qué tejido de origen asiático dio nombre a una extensa red de rutas comerciales?','Seda',['Lino','Lana','Algodón']],
+ ar15:['¿Qué clase de material importado hallado en Gran Zimbabue permite investigar conexiones con Asia?','Cerámica',['Piedra local','Cuero','Madera']],
+ ar15b:['¿A qué categoría arqueológica pertenecen las porcelanas importadas de Gran Zimbabue?','cerámica',['moneda','documento','instrumento']],
+ q1:['¿Qué soporte se utilizaba habitualmente para imprimir signos cuneiformes con un cálamo?','Arcilla',['Papiro','Pergamino','Tablillas enceradas']],
+ q8:['¿En qué disciplina destacó Ibn al-Haytham por su estudio de la luz y la visión?','Óptica',['Astronomía','Medicina','Aritmética']],
+ q12:['¿De qué metal se fabricaba típicamente un dinar islámico histórico?','Oro',['Plata','Cobre','Bronce']],
+ q13:['¿De qué metal se fabricaban habitualmente los dírhams islámicos?','Plata',['Oro','Cobre','Bronce']],
+ q26:['¿Qué embarcación de vela se vincula especialmente a la exploración atlántica portuguesa del siglo XV?','Carabela',['Galera','Carraca','Junco']],
+ q49:['¿Qué hallazgo de Gran Zimbabue aporta evidencia de intercambios con Asia?','Porcelana de Asia',['Muros de piedra local','Herramientas de hierro local','Restos de viviendas locales']]
+};
+for(const q of qbank){const fix=KU_HIST_FIX[q.id];if(fix){[q.prompt,q.answer]=fix;q.opts=[q.answer,...fix[2]];} }
+// Use explicit catalogue context, not a verbatim name-repetition task.
+const lab8=qbank.find(q=>q.id==='lab8');if(lab8){lab8.evidence='Ficha: dírham de plata, 166 H (783), con el nombre de al-Mahdi.';lab8.task='¿A qué dinastía pertenecía la autoridad citada?';lab8.prompt=lab8.evidence+' '+lab8.task;lab8.answer='Abasí';lab8.opts=['Abasí','Omeya','Nazarí','Selyúcida'];}
+for(const [i,mode,src,context,prompt,answer,wrong,explanation] of [
+ [1,'coins','coin79','Caso didáctico: dos monedas se fecharon en 79 H y 93 H.','¿Cuántos años lunares separan las emisiones?','14',['12','16','22'],'93 − 79 = 14 años de la hégira.'],
+ [2,'coins','coin93','Caso didáctico: dos fichas muestran la misma ceca y fechas distintas.','¿Qué dato permanece constante?','Lugar de acuñación',['Año de acuñación','Autoridad emisora necesariamente','Lugar de hallazgo necesariamente'],'La ceca indica dónde se acuñó, no cuándo ni dónde se halló.'],
+ [3,'sources','meso','Caso didáctico: una tablilla contiene un listado de cantidades de grano.','¿Qué aspecto documenta de forma directa?','El registro de cantidades',['El clima exacto','La lengua oral de todos','La extensión de un imperio'],'La fuente registra cantidades; el contexto permite interpretar el registro.'],
+ [4,'sources','roman','Caso didáctico: dos crónicas ofrecen cifras diferentes del mismo suceso.','¿Qué primer paso permite evaluarlas?','Comparar fechas, propósito y procedencia',['Sumar ambas cifras','Elegir la mayor','Elegir la más reciente sin más'],'La crítica de fuentes compara contexto y propósito.'],
+ [5,'coins','coin166','Caso didáctico: una moneda tiene fecha legible pero ceca ilegible.','¿Cómo debería describirse en un catálogo?','Fecha conocida; ceca indeterminada',['Fecha y ceca conocidas','Ceca igual al lugar de hallazgo','Fecha indeterminada; ceca conocida'],'Debe distinguirse lo documentado de lo desconocido.'],
+ [6,'sources','caravel','Caso didáctico: un mapa representa dos rutas y una escala.','¿Qué dato permite aproximar una distancia real?','La escala',['El color de la ruta','La tipografía','El nombre del cartógrafo'],'La escala relaciona la distancia dibujada con la real.']
+]){add('audit'+i,context+' '+prompt,answer,wrong,explanation,src==='meso'||src==='roman'?'ancient':src==='caravel'?'modern':'medieval',mode,src,'',null,'Investigación');const q=qbank[qbank.length-1];q.evidence=context;q.task=prompt;}
 const byQ=new Map(qbank.map(q=>[q.id,q])),byArticle=new Map(articles.map(a=>[a[0],a])),byCiv=new Map(civs.map(c=>[c[0],c])),byPerson=new Map(people.map(c=>[c[0],c])),byArtifact=new Map(artifacts.map(c=>[c[0],c]));
 const init=()=>({xp:0,coins:120,theme:'paper',pattern:'plain',title:'',owned:['paper','plain'],read:[],saved:[],collection:[],mastery:{},errors:{},rounds:0,right:0,total:0,streak:0,last:'',today:'',daily:'',dailyReward:0,paid:[],weekly:{key:'',seen:[],claimed:[]},routeDone:[],routeClaim:[],backup:'',difficulty:'free'});
 const KEY='histokuest_progress_v1';
