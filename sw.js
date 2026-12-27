@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='histokuest-14',SCOPE=self.registration.scope;
+const CACHE='histokuest-15',SCOPE=self.registration.scope;
 const CORE=['./','./index.html','./style.css?v=4','./app.js?v=13','./data.js?v=2','./land.js?v=2','./brand.svg?v=2','./manifest.webmanifest?v=2','./icon-maskable.svg?v=2','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=3'];
 const core=new Set(CORE.map(p=>new URL(p,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
