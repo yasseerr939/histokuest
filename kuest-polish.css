@@ -121,3 +121,23 @@ body #kd-home a:focus-visible{outline:2px solid var(--ku-accent);outline-offset:
 .ku-editorial-credit{font-size:.875rem;flex-basis:100%;margin-top:8px;line-height:1.55}.ku-editorial-credit a{text-underline-offset:3px}
 
 .ku-study .ks-option>span:last-child{min-width:0;overflow-wrap:anywhere}.ku-study .ks-context{white-space:pre-line}.ku-study .ks-pills button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--ku-brand)}
+
+
+
+.ku-study .ks-overview strong{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.04em}
+.ku-study .ks-overview progress::-webkit-progress-bar,.ku-study .ks-panel progress::-webkit-progress-bar{background:var(--ku-line);border-radius:8px}
+.ku-study .ks-overview progress::-webkit-progress-bar{background:#ffffff33}
+.ku-study .ks-overview progress::-webkit-progress-value{background:#e8c986;border-radius:8px}
+.ku-study .ks-panel progress::-webkit-progress-value{background:var(--ku-brand);border-radius:8px}
+.ku-study .ks-overview progress::-moz-progress-bar{background:#e8c986;border-radius:8px}
+.ku-study .ks-panel progress::-moz-progress-bar{background:var(--ku-brand);border-radius:8px}
+.ku-study .ks-option span:last-child{min-width:0;white-space:normal}
+.ku-menu-study{display:flex;align-items:center;margin:6px 0 0;padding:11px 12px;border-top:1px solid var(--ku-line);font-weight:750;color:var(--ku-accent);text-decoration:none;font-size:.88rem;min-height:44px}
+
+body:not(.ku-study) .top-shell{padding:10px 16px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:0;backdrop-filter:blur(12px)}
+body:not(.ku-study) .top-shell .topbar{max-width:1180px;padding:9px 14px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 4px 18px #172b3b0d}
+body:not(.ku-study) .mainnav a{border:0;border-radius:10px;min-height:42px;display:flex;align-items:center}
+body:not(.ku-study) .mainnav a.active{background:var(--soft);color:var(--accentText)}
+body:not(.ku-study) .topbar #menu summary{border-radius:10px}
+body:not(.ku-study) #kd-home{max-width:1168px!important}
+@media(max-width:760px){body:not(.ku-study) .top-shell{padding:6px 8px}body:not(.ku-study) .top-shell .topbar{padding:8px;gap:7px;border-radius:14px}}
