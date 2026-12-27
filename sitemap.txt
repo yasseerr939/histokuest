@@ -28,3 +28,4 @@ https://histokuest.pages.dev/ejercicios/
 https://histokuest.pages.dev/guias/transferir-progreso/
 https://histokuest.pages.dev/guias/curso-aplicado/
 https://histokuest.pages.dev/historia-del-dia/
+https://histokuest.pages.dev/estudio/
