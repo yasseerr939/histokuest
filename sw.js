@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='histokuest-17',SCOPE=self.registration.scope;
-const CORE=['./','./index.html','./style.css?v=4','./app.js?v=14','./data.js?v=2','./land.js?v=2','./brand.svg?v=2','./manifest.webmanifest?v=2','./icon-maskable.svg?v=2','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=4'];
+const CACHE='histokuest-18',SCOPE=self.registration.scope;
+const CORE=['./','./historia-del-dia/','./historia-del-dia/daily.js?v=1','./index.html','./style.css?v=4','./app.js?v=14','./data.js?v=2','./land.js?v=2','./brand.svg?v=2','./manifest.webmanifest?v=2','./icon-maskable.svg?v=2','./guias/estudio.css','./ejercicios/','./guias/transferir-progreso/','./guias/curso-aplicado/','./guias/curso-aplicado/practica.js?v=4'];
 const core=new Set(CORE.map(p=>new URL(p,SCOPE).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE.map(path=>new Request(new URL(path,SCOPE),{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);for(const k of await caches.keys())if(k.startsWith('histokuest-')&&k!==CACHE){const old=await caches.open(k);for(const req of await old.keys()){const u=new URL(req.url);if(u.pathname!=='/'&&u.pathname.endsWith('/')&&!u.search&&!(await cache.match(req)))await cache.put(req,await old.match(req));}await caches.delete(k)}await self.clients.claim()})()));
